@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Simple</title>
+</head>
+<body>
+    <h1>Test Page</h1>
+    <p>Si puedes ver esto, el servidor funciona.</p>
+    
+    <form id="test-form">
+        <input type="text" id="username" placeholder="Usuario">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button type="submit">Test Login</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <script>
+        document.getElementById('test-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            console.log('Test login:', { username, password });
+            
+            if (username === 'admin' && password === 'admin123') {
+                document.getElementById('result').innerHTML = '<p style="color: green;">Login exitoso!</p>';
+                console.log('Login successful');
+            } else {
+                document.getElementById('result').innerHTML = '<p style="color: red;">Login fallido</p>';
+                console.log('Login failed');
+            }
+        });
+    </script>
+</body>
+</html>
+

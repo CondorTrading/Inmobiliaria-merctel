@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Propiedades - Inmobiliaria Merctel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <!-- Header -->
+  <header class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="admin-panel.html" class="text-blue-600 hover:text-blue-800">
+          <i class="fas fa-arrow-left text-xl"></i>
+        </a>
+        <i class="fas fa-home text-green-600 text-2xl"></i>
+        <h1 class="text-xl font-bold text-gray-800">Gestión de Propiedades</h1>
+        <span id="properties-filter-info" class="text-sm text-gray-500 hidden">(Solo mis propiedades)</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="add-property-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition-colors">
+          <i class="fas fa-plus mr-2"></i>Nueva Propiedad
+        </button>
+        <span id="user-info" class="text-sm text-gray-600">Agente</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600">Total Propiedades</p>
+            <p class="text-2xl font-bold text-gray-900" id="total-properties">0</p>
+          </div>
+          <i class="fas fa-home text-blue-600 text-2xl"></i>
+        </div>
+      </div>
+      
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600">En Venta</p>
+            <p class="text-2xl font-bold text-green-600" id="for-sale">0</p>
+          </div>
+          <i class="fas fa-tag text-green-600 text-2xl"></i>
+        </div>
+      </div>
+      
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600">Vendidas</p>
+            <p class="text-2xl font-bold text-red-600" id="sold">0</p>
+          </div>
+          <i class="fas fa-check-circle text-red-600 text-2xl"></i>
+        </div>
+      </div>
+      
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm text-gray-600">Valor Total</p>
+            <p class="text-2xl font-bold text-yellow-600" id="total-value">$0</p>
+          </div>
+          <i class="fas fa-dollar-sign text-yellow-600 text-2xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Buscar Propiedad</label>
+          <input type="text" id="search-input" placeholder="Título, ubicación..." 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+          <select id="type-filter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Todos los tipos</option>
+            <option value="casa">Casa</option>
+            <option value="apartamento">Apartamento</option>
+            <option value="locales">Locales</option>
+            <option value="villas">Villas</option>
+            <option value="fincas">Fincas</option>
+            <option value="terreno">Terreno</option>
+            <option value="nave">Nave</option>
+            <option value="oficinas">Oficinas</option>
+            <option value="penthouses">Penthouses</option>
+            <option value="negocios">Negocios</option>
+            <option value="modulos">Módulos</option>
+            <option value="townhouse">Townhouse</option>
+            <option value="loft">Loft</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Provincia</label>
+          <select id="province-filter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Todas las provincias</option>
+            <option value="Distrito Nacional">Distrito Nacional</option>
+            <option value="Azua">Azua</option>
+            <option value="Bahoruco">Bahoruco</option>
+            <option value="Barahona">Barahona</option>
+            <option value="Dajabón">Dajabón</option>
+            <option value="Duarte">Duarte</option>
+            <option value="Elías Piña">Elías Piña</option>
+            <option value="El Seibo">El Seibo</option>
+            <option value="Espaillat">Espaillat</option>
+            <option value="Hato Mayor">Hato Mayor</option>
+            <option value="Hermanas Mirabal">Hermanas Mirabal</option>
+            <option value="Independencia">Independencia</option>
+            <option value="La Altagracia">La Altagracia</option>
+            <option value="La Romana">La Romana</option>
+            <option value="La Vega">La Vega</option>
+            <option value="María Trinidad Sánchez">María Trinidad Sánchez</option>
+            <option value="Monseñor Nouel">Monseñor Nouel</option>
+            <option value="Monte Cristi">Monte Cristi</option>
+            <option value="Monte Plata">Monte Plata</option>
+            <option value="Pedernales">Pedernales</option>
+            <option value="Peravia">Peravia</option>
+            <option value="Puerto Plata">Puerto Plata</option>
+            <option value="Samaná">Samaná</option>
+            <option value="San Cristóbal">San Cristóbal</option>
+            <option value="San José de Ocoa">San José de Ocoa</option>
+            <option value="San Juan">San Juan</option>
+            <option value="San Pedro de Macorís">San Pedro de Macorís</option>
+            <option value="Sánchez Ramírez">Sánchez Ramírez</option>
+            <option value="Santiago">Santiago</option>
+            <option value="Santiago Rodríguez">Santiago Rodríguez</option>
+            <option value="Santo Domingo">Santo Domingo</option>
+            <option value="Valverde">Valverde</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Operación</label>
+          <select id="operation-filter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Todas las operaciones</option>
+            <option value="venta">Venta</option>
+            <option value="alquiler">Alquiler</option>
+            <option value="airbnb">Airbnb</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Estado</label>
+          <select id="status-filter" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="">Todos los estados</option>
+            <option value="disponible">Disponible</option>
+            <option value="vendida">Vendida</option>
+            <option value="reservada">Reservada</option>
+          </select>
+        </div>
+        
+        <div class="flex items-end">
+          <button id="clear-filters" class="w-full bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
+            <i class="fas fa-times mr-2"></i>Limpiar Filtros
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Properties Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="properties-grid">
+      <!-- Properties will be loaded here -->
+    </div>
+  </main>
+
+  <!-- Add/Edit Property Modal -->
+  <div id="property-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <h3 id="modal-title" class="text-lg font-semibold text-gray-800">Nueva Propiedad</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        
+        <form id="property-form" class="p-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Basic Information -->
+            <div class="space-y-4">
+              <h4 class="text-md font-semibold text-gray-800 border-b pb-2">Información Básica</h4>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Título *</label>
+                <input type="text" id="title" name="title" required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                       placeholder="Casa en Zona Colonial">
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tipo *</label>
+                <select id="type" name="type" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option value="">Seleccionar tipo</option>
+                  <option value="casa">Casa</option>
+                  <option value="apartamento">Apartamento</option>
+                  <option value="locales">Locales</option>
+                  <option value="villas">Villas</option>
+                  <option value="fincas">Fincas</option>
+                  <option value="terreno">Terreno</option>
+                  <option value="nave">Nave</option>
+                  <option value="oficinas">Oficinas</option>
+                  <option value="penthouses">Penthouses</option>
+                  <option value="negocios">Negocios</option>
+                  <option value="modulos">Módulos</option>
+                  <option value="townhouse">Townhouse</option>
+                  <option value="loft">Loft</option>
+                </select>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Precio *</label>
+                  <input type="number" id="price" name="price" required min="0"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="150000">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Moneda *</label>
+                  <select id="currency" name="currency" required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="">Seleccionar moneda</option>
+                    <option value="USD">USD - Dólares</option>
+                    <option value="DOP">DOP - Pesos Dominicanos</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Provincia *</label>
+                  <select id="province" name="province" required
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    <option value="">Seleccionar provincia</option>
+                    <option value="Distrito Nacional">Distrito Nacional</option>
+                    <option value="Azua">Azua</option>
+                    <option value="Bahoruco">Bahoruco</option>
+                    <option value="Barahona">Barahona</option>
+                    <option value="Dajabón">Dajabón</option>
+                    <option value="Duarte">Duarte</option>
+                    <option value="Elías Piña">Elías Piña</option>
+                    <option value="El Seibo">El Seibo</option>
+                    <option value="Espaillat">Espaillat</option>
+                    <option value="Hato Mayor">Hato Mayor</option>
+                    <option value="Hermanas Mirabal">Hermanas Mirabal</option>
+                    <option value="Independencia">Independencia</option>
+                    <option value="La Altagracia">La Altagracia</option>
+                    <option value="La Romana">La Romana</option>
+                    <option value="La Vega">La Vega</option>
+                    <option value="María Trinidad Sánchez">María Trinidad Sánchez</option>
+                    <option value="Monseñor Nouel">Monseñor Nouel</option>
+                    <option value="Monte Cristi">Monte Cristi</option>
+                    <option value="Monte Plata">Monte Plata</option>
+                    <option value="Pedernales">Pedernales</option>
+                    <option value="Peravia">Peravia</option>
+                    <option value="Puerto Plata">Puerto Plata</option>
+                    <option value="Samaná">Samaná</option>
+                    <option value="San Cristóbal">San Cristóbal</option>
+                    <option value="San José de Ocoa">San José de Ocoa</option>
+                    <option value="San Juan">San Juan</option>
+                    <option value="San Pedro de Macorís">San Pedro de Macorís</option>
+                    <option value="Sánchez Ramírez">Sánchez Ramírez</option>
+                    <option value="Santiago">Santiago</option>
+                    <option value="Santiago Rodríguez">Santiago Rodríguez</option>
+                    <option value="Santo Domingo">Santo Domingo</option>
+                    <option value="Valverde">Valverde</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Ciudad/Sector *</label>
+                  <input type="text" id="city" name="city" required
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="Ej: Zona Colonial, Piantini, etc.">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Property Details -->
+            <div class="space-y-4">
+              <h4 class="text-md font-semibold text-gray-800 border-b pb-2">Detalles de la Propiedad</h4>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Habitaciones</label>
+                  <input type="number" id="bedrooms" name="bedrooms" min="0"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="3">
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Baños</label>
+                  <input type="number" id="bathrooms" name="bathrooms" min="0"
+                         class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                         placeholder="2">
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Área (m²)</label>
+                <input type="number" id="area" name="area" min="0"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                       placeholder="120">
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Operación *</label>
+                <select id="operation" name="operation" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option value="">Seleccionar operación</option>
+                  <option value="venta">Venta</option>
+                  <option value="alquiler">Alquiler</option>
+                  <option value="airbnb">Airbnb</option>
+                </select>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Estado *</label>
+                <select id="status" name="status" required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                  <option value="">Seleccionar estado</option>
+                  <option value="disponible">Disponible</option>
+                  <option value="reservada">Reservada</option>
+                  <option value="vendida">Vendida</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Description -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+            <textarea id="description" name="description" rows="4"
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      placeholder="Describe las características principales de la propiedad..."></textarea>
+          </div>
+          
+          <!-- Main Image Upload -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Imagen Principal *</label>
+            <div id="main-image-container" class="space-y-3">
+              <!-- Main image will be added here -->
+            </div>
+            <div class="mt-3 space-y-2">
+              <button type="button" id="add-main-image-btn" class="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-500 transition-colors">
+                <i class="fas fa-camera text-gray-400 text-2xl mb-2"></i>
+                <p class="text-sm text-gray-600">Agregar Imagen Principal</p>
+                <p class="text-xs text-gray-500">Esta será la imagen que aparezca en el listado</p>
+              </button>
+              <input type="file" id="main-image-file" accept="image/*" class="hidden">
+            </div>
+          </div>
+          
+          <!-- Additional Images Upload -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Imágenes Adicionales (Máximo 6)</label>
+            <div id="images-container" class="space-y-3">
+              <!-- Additional images will be added here dynamically -->
+            </div>
+            <div class="mt-3 space-y-2">
+              <button type="button" id="add-image-btn" class="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-500 transition-colors">
+                <i class="fas fa-plus text-gray-400 text-2xl mb-2"></i>
+                <p class="text-sm text-gray-600">Agregar Imagen Adicional</p>
+                <p class="text-xs text-gray-500">Haz clic para agregar una imagen adicional</p>
+              </button>
+              <input type="file" id="additional-images-file" accept="image/*" multiple class="hidden">
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Puedes agregar hasta 6 imágenes adicionales para la galería.</p>
+          </div>
+          
+          <!-- Video Upload -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Video de la Propiedad (Opcional)</label>
+            <div id="video-container" class="space-y-3">
+              <!-- Video will be added here -->
+            </div>
+            <button type="button" id="add-video-btn" class="mt-3 w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-blue-500 transition-colors">
+              <i class="fas fa-video text-gray-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-600">Agregar Video</p>
+              <p class="text-xs text-gray-500">Haz clic para agregar un video</p>
+            </button>
+            <p class="text-xs text-gray-500 mt-2">Puedes agregar un video promocional de la propiedad.</p>
+          </div>
+          
+          <div class="mt-6 flex justify-end space-x-3">
+            <button type="button" id="cancel-btn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+              Cancelar
+            </button>
+            <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors">
+              <i class="fas fa-save mr-2"></i>Guardar Propiedad
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success/Error Messages -->
+  <div id="message-container" class="fixed top-4 right-4 z-50"></div>
+
+  <script src="assets/js/propiedades-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto - Inmobiliaria Merctel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-md w-full">
+    <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-home text-blue-600 text-3xl"></i>
+        <span class="text-2xl font-bold text-blue-600">Inmobiliaria Merctel</span>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <!-- Admin Panel Link -->
+        <a href="admin-panel.html" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">
+          <i class="fas fa-shield-alt mr-1"></i>Panel
+        </a>
+        <!-- Language selector -->
+        <div class="relative">
+          <select id="language-selector" class="py-1 px-2 rounded border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+        <!-- Currency selector -->
+        <div class="relative">
+          <select id="currency-selector" class="py-1 px-2 rounded border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="dop">DOP</option>
+            <option value="usd">USD</option>
+          </select>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Inicio</a>
+        <a href="propiedades.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Propiedades</a>
+        <a href="servicios.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Servicios</a>
+        <a href="nosotros.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Quiénes Somos</a>
+        <a href="contacto.html" class="text-blue-600 font-medium">Contacto</a>
+        <a href="javascript:void(0)" id="vendor-menu-link" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Vendedor</a>
+      </nav>
+      
+      <button id="mobile-menu-button" class="md:hidden text-gray-700">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+      <div class="px-4 py-2 space-y-2">
+        <a href="index.html" class="block text-gray-700 hover:text-blue-600 py-2">Inicio</a>
+        <a href="propiedades.html" class="block text-gray-700 hover:text-blue-600 py-2">Propiedades</a>
+        <a href="servicios.html" class="block text-gray-700 hover:text-blue-600 py-2">Servicios</a>
+        <a href="nosotros.html" class="block text-gray-700 hover:text-blue-600 py-2">Quiénes Somos</a>
+        <a href="contacto.html" class="block text-blue-600 py-2">Contacto</a>
+        <a href="javascript:void(0)" id="vendor-menu-link-mobile" class="block text-gray-700 hover:text-blue-600 py-2">Vendedor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">Contáctanos</h1>
+        <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+          Estamos aquí para ayudarte a encontrar tu hogar ideal. ¡Hablemos!
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Info & Form -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Contact Information -->
+          <div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Información de Contacto</h2>
+            
+            <div class="space-y-6">
+              <div class="flex items-start space-x-4">
+                <div class="bg-blue-100 p-3 rounded-lg">
+                  <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gray-800 mb-1">Dirección</h3>
+                  <p class="text-gray-600">Av. Winston Churchill 95<br>Santo Domingo, República Dominicana</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="bg-green-100 p-3 rounded-lg">
+                  <i class="fas fa-phone text-green-600 text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gray-800 mb-1">Teléfono</h3>
+                  <p class="text-gray-600">+1 (809) 555-0123<br>+1 (809) 555-0124</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="bg-purple-100 p-3 rounded-lg">
+                  <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gray-800 mb-1">Email</h3>
+                  <p class="text-gray-600">info@inmobiliariaelite.es<br>ventas@inmobiliariaelite.es</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="bg-orange-100 p-3 rounded-lg">
+                  <i class="fas fa-clock text-orange-600 text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-semibold text-gray-800 mb-1">Horarios</h3>
+                  <p class="text-gray-600">Lunes - Viernes: 9:00 AM - 6:00 PM<br>Sábados: 9:00 AM - 2:00 PM</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="mt-8">
+              <h3 class="text-lg font-semibold text-gray-800 mb-4">Síguenos en Redes Sociales</h3>
+              <div class="flex space-x-4">
+                <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                  <i class="fab fa-facebook text-xl"></i>
+                </a>
+                <a href="#" class="bg-pink-600 text-white p-3 rounded-lg hover:bg-pink-700 transition-colors">
+                  <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="bg-blue-400 text-white p-3 rounded-lg hover:bg-blue-500 transition-colors">
+                  <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="#" class="bg-blue-700 text-white p-3 rounded-lg hover:bg-blue-800 transition-colors">
+                  <i class="fab fa-linkedin text-xl"></i>
+                </a>
+                <a href="#" class="bg-green-600 text-white p-3 rounded-lg hover:bg-green-700 transition-colors">
+                  <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="bg-gray-50 p-8 rounded-lg">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Envíanos un Mensaje</h2>
+            <form id="contact-form" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+                  <input 
+                    type="text" 
+                    id="first-name" 
+                    name="firstName" 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                    placeholder="Tu nombre"
+                    required
+                  >
+                </div>
+                <div>
+                  <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Apellido</label>
+                  <input 
+                    type="text" 
+                    id="last-name" 
+                    name="lastName" 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                    placeholder="Tu apellido"
+                    required
+                  >
+                </div>
+              </div>
+              
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                  placeholder="tu@email.com"
+                  required
+                >
+              </div>
+              
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  name="phone" 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                  placeholder="+1 (809) 555-0123"
+                >
+              </div>
+              
+              <div>
+                <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Asunto</label>
+                <select 
+                  id="subject" 
+                  name="subject" 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  required
+                >
+                  <option value="">Selecciona un asunto</option>
+                  <option value="venta">Venta de Propiedad</option>
+                  <option value="alquiler">Alquiler de Propiedad</option>
+                  <option value="asesoria">Asesoría Inmobiliaria</option>
+                  <option value="gestion">Gestión de Propiedades</option>
+                  <option value="desarrollo">Desarrollo Inmobiliario</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                <textarea 
+                  id="message" 
+                  name="message" 
+                  rows="5" 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                  placeholder="Cuéntanos cómo podemos ayudarte..."
+                  required
+                ></textarea>
+              </div>
+              
+              <div class="flex items-center">
+                <input 
+                  type="checkbox" 
+                  id="newsletter" 
+                  name="newsletter" 
+                  class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                >
+                <label for="newsletter" class="ml-2 block text-sm text-gray-700">
+                  Quiero recibir información sobre nuevas propiedades y promociones
+                </label>
+              </div>
+              
+              <button 
+                type="submit" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center"
+              >
+                <i class="fas fa-paper-plane mr-2"></i>
+                Enviar Mensaje
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-16 bg-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nuestra Ubicación</h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Visítanos en nuestra oficina principal en Santo Domingo
+          </p>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="h-96 bg-gray-200 flex items-center justify-center">
+            <div class="text-center">
+              <i class="fas fa-map-marker-alt text-blue-600 text-4xl mb-4"></i>
+              <h3 class="text-xl font-semibold text-gray-800 mb-2">Mapa Interactivo</h3>
+              <p class="text-gray-600 mb-4">Av. Winston Churchill 95, Santo Domingo</p>
+              <a href="https://maps.google.com" target="_blank" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                <i class="fas fa-external-link-alt mr-2"></i>Ver en Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Preguntas Frecuentes</h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Respuestas a las preguntas más comunes sobre nuestros servicios
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">¿Cuáles son las comisiones por venta?</h3>
+            <p class="text-gray-600">Nuestras comisiones son competitivas y transparentes. Para ventas residenciales, la comisión es del 6% del valor de la propiedad, mientras que para propiedades comerciales es del 8%.</p>
+          </div>
+          
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">¿Ofrecen financiamiento?</h3>
+            <p class="text-gray-600">Sí, trabajamos con los principales bancos del país para facilitar el proceso de financiamiento. Nuestros agentes te ayudarán a encontrar las mejores opciones de crédito.</p>
+          </div>
+          
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">¿Cuánto tiempo toma vender una propiedad?</h3>
+            <p class="text-gray-600">El tiempo promedio de venta es de 3-6 meses, dependiendo del tipo de propiedad, ubicación y precio. Nuestro equipo trabaja activamente para acelerar el proceso.</p>
+          </div>
+          
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">¿Realizan evaluaciones de propiedades?</h3>
+            <p class="text-gray-600">Sí, ofrecemos servicios de tasación profesional para determinar el valor real de tu propiedad en el mercado actual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-blue-600 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">¿Listo para Comenzar?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          No esperes más. Contáctanos hoy mismo y comienza tu búsqueda inmobiliaria
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="tel:+18095550123" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+            <i class="fas fa-phone mr-2"></i>Llamar Ahora
+          </a>
+          <a href="https://wa.me/18095550123" target="_blank" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+            <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+          </a>
+          <a href="propiedades.html" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+            <i class="fas fa-search mr-2"></i>Ver Propiedades
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <i class="fas fa-home text-blue-400 text-2xl"></i>
+            <span class="text-xl font-bold">Inmobiliaria Merctel</span>
+          </div>
+          <p class="text-gray-400 mb-4">
+            Tu socio de confianza en el mercado inmobiliario dominicano. Encontramos el hogar perfecto para ti.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-facebook text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-linkedin text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Enlaces Rápidos</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+            <li><a href="propiedades.html" class="text-gray-400 hover:text-white transition-colors">Propiedades</a></li>
+            <li><a href="servicios.html" class="text-gray-400 hover:text-white transition-colors">Servicios</a></li>
+            <li><a href="nosotros.html" class="text-gray-400 hover:text-white transition-colors">Quiénes Somos</a></li>
+            <li><a href="contacto.html" class="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Servicios</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Venta de Propiedades</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Alquiler de Propiedades</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Asesoría Inmobiliaria</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Gestión de Propiedades</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Desarrollo Inmobiliario</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Contacto</h3>
+          <div class="space-y-2 text-gray-400">
+            <p><i class="fas fa-phone mr-2"></i>+1 (809) 555-0123</p>
+            <p><i class="fas fa-envelope mr-2"></i>info@inmobiliariaelite.es</p>
+            <p><i class="fas fa-map-marker-alt mr-2"></i>Av. Winston Churchill 95, Santo Domingo</p>
+            <p><i class="fas fa-clock mr-2"></i>Lun - Vie: 9:00 - 18:00</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2024 Inmobiliaria Merctel. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/mensajes.js"></script>
+  <script>
+    // Contact form handling
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      
+      // Simulate form submission
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Enviando...';
+      submitBtn.disabled = true;
+      
+      setTimeout(() => {
+        // Add message to the system
+        if (window.MessagesManager) {
+          window.MessagesManager.addMessage({
+            firstName: data.firstName,
+            lastName: data.lastName,
+            email: data.email,
+            phone: data.phone,
+            subject: data.subject,
+            message: data.message,
+            newsletter: data.newsletter === 'on'
+          });
+        }
+        
+        // Show success message
+        const successDiv = document.createElement('div');
+        successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+        successDiv.innerHTML = `
+          <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span>¡Mensaje enviado exitosamente! Nos pondremos en contacto contigo pronto.</span>
+          </div>
+        `;
+        
+        document.body.appendChild(successDiv);
+        
+        // Reset form
+        this.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Remove success message
+        setTimeout(() => {
+          successDiv.remove();
+        }, 5000);
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Propiedades - Inmobiliaria Merctel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/modal.css">
+  
+  <style>
+    /* Custom scrollbar for modal */
+    #property-modal > div::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    #property-modal > div::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    
+    #property-modal > div::-webkit-scrollbar-thumb {
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+    
+    #property-modal > div::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+    
+    /* Smooth scrolling */
+    #property-modal > div {
+      scroll-behavior: smooth;
+    }
+    
+    /* Responsive modal */
+    @media (max-width: 768px) {
+      #property-modal > div {
+        margin: 0.5rem;
+        max-width: calc(100% - 1rem);
+        max-height: 95vh;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-md w-full">
+    <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-home text-blue-600 text-3xl"></i>
+        <span class="text-2xl font-bold text-blue-600">Inmobiliaria Merctel</span>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <!-- Language selector -->
+        <div class="relative">
+          <select id="language-selector" class="py-1 px-2 rounded border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+        <!-- Currency selector -->
+        <div class="relative">
+          <select id="currency-selector" class="py-1 px-2 rounded border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="dop">DOP</option>
+            <option value="usd">USD</option>
+          </select>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Inicio</a>
+        <a href="propiedades.html" class="text-blue-600 font-medium">Propiedades</a>
+        <a href="servicios.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Servicios</a>
+        <a href="nosotros.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Quiénes Somos</a>
+        <a href="contacto.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contacto</a>
+        <a href="javascript:void(0)" id="vendor-menu-link" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Vendedor</a>
+      </nav>
+      
+      <button id="mobile-menu-button" class="md:hidden text-gray-700">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white w-full py-4 px-6 border-t">
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Inicio</a>
+        <a href="propiedades.html" class="text-blue-600 font-medium">Propiedades</a>
+        <a href="servicios.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Servicios</a>
+        <a href="nosotros.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Quiénes Somos</a>
+        <a href="contacto.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contacto</a>
+        <a href="javascript:void(0)" id="mobile-vendor-menu-link" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Vendedor</a>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Breadcrumb -->
+  <div class="bg-gray-100 py-3">
+    <div class="container mx-auto px-4">
+      <nav class="flex items-center space-x-2 text-sm">
+        <a href="index.html" class="text-blue-600 hover:text-blue-800">Inicio</a>
+        <i class="fas fa-chevron-right text-gray-400"></i>
+        <span class="text-gray-600">Catálogo de Propiedades</span>
+      </nav>
+    </div>
+  </div>
+  
+  <!-- Search and filter bar -->
+  <div class="bg-blue-600 shadow-md">
+    <div class="container mx-auto px-4 py-6">
+      <div class="bg-white rounded-lg shadow-md p-4 md:p-6">
+        <h2 class="text-xl font-semibold mb-4">Busca tu propiedad ideal</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Keyword search -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Palabra clave</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fas fa-search text-gray-400"></i>
+              </span>
+              <input type="text" id="keyword" class="pl-10 w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="Buscar por palabra clave...">
+            </div>
+          </div>
+          
+          <!-- Location -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Ubicación</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fas fa-map-marker-alt text-gray-400"></i>
+              </span>
+              <select id="location" class="pl-10 w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                <option value="">Todas las ubicaciones</option>
+                <option value="Distrito Nacional">Distrito Nacional</option>
+                <option value="Santo Domingo">Santo Domingo</option>
+                <option value="Santiago">Santiago</option>
+                <option value="La Vega">La Vega</option>
+                <option value="San Cristóbal">San Cristóbal</option>
+                <option value="Puerto Plata">Puerto Plata</option>
+                <option value="La Romana">La Romana</option>
+                <option value="San Pedro de Macorís">San Pedro de Macorís</option>
+                <option value="Duarte">Duarte</option>
+                <option value="Espaillat">Espaillat</option>
+                <option value="Valverde">Valverde</option>
+                <option value="María Trinidad Sánchez">María Trinidad Sánchez</option>
+                <option value="Hermanas Mirabal">Hermanas Mirabal</option>
+                <option value="Samaná">Samaná</option>
+                <option value="Hato Mayor">Hato Mayor</option>
+                <option value="El Seibo">El Seibo</option>
+                <option value="La Altagracia">La Altagracia</option>
+                <option value="San José de Ocoa">San José de Ocoa</option>
+                <option value="Peravia">Peravia</option>
+                <option value="Azua">Azua</option>
+                <option value="San Juan">San Juan</option>
+                <option value="Elías Piña">Elías Piña</option>
+                <option value="Dajabón">Dajabón</option>
+                <option value="Monte Cristi">Monte Cristi</option>
+                <option value="Santiago Rodríguez">Santiago Rodríguez</option>
+                <option value="Monseñor Nouel">Monseñor Nouel</option>
+                <option value="Monte Plata">Monte Plata</option>
+                <option value="Barahona">Barahona</option>
+                <option value="Bahoruco">Bahoruco</option>
+                <option value="Independencia">Independencia</option>
+                <option value="Pedernales">Pedernales</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Property type -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de propiedad</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fas fa-building text-gray-400"></i>
+              </span>
+              <select id="propertyType" class="pl-10 w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                <option value="">Todos los tipos</option>
+                <option value="casa">Casa</option>
+                <option value="apartamento">Apartamento</option>
+                <option value="locales">Locales</option>
+                <option value="villas">Villas</option>
+                <option value="fincas">Fincas</option>
+                <option value="terreno">Terreno</option>
+                <option value="nave">Nave</option>
+                <option value="oficinas">Oficinas</option>
+                <option value="penthouses">Penthouses</option>
+                <option value="negocios">Negocios</option>
+                <option value="modulos">Módulos</option>
+                <option value="townhouse">Townhouse</option>
+                <option value="loft">Loft</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-4">
+          <button id="advanced-filters-toggle" class="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center">
+            <span>Filtros avanzados</span>
+            <i class="fas fa-chevron-down ml-1"></i>
+          </button>
+        </div>
+        
+        <!-- Advanced filters -->
+        <div id="advanced-filters" class="hidden mt-4 pt-4 border-t border-gray-200">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Price range -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Rango de precios (RD$)</label>
+              <div class="flex items-center space-x-4">
+                <div class="flex-1">
+                  <input type="number" id="min-price" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="Mín">
+                </div>
+                <span class="text-gray-500">-</span>
+                <div class="flex-1">
+                  <input type="number" id="max-price" class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="Máx">
+                </div>
+              </div>
+              <div class="mt-2">
+                <input type="range" id="price-range" min="0" max="10000000" step="100000" class="w-full">
+              </div>
+            </div>
+            
+            <!-- Bedrooms -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Dormitorios</label>
+              <div class="flex items-center space-x-2">
+                <button class="bed-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="any">Cualquiera</button>
+                <button class="bed-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="1">1+</button>
+                <button class="bed-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="2">2+</button>
+                <button class="bed-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="3">3+</button>
+                <button class="bed-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="4">4+</button>
+              </div>
+            </div>
+            
+            <!-- Bathrooms -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Baños</label>
+              <div class="flex items-center space-x-2">
+                <button class="bath-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="any">Cualquiera</button>
+                <button class="bath-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="1">1+</button>
+                <button class="bath-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="2">2+</button>
+                <button class="bath-btn py-1 px-3 rounded-md bg-gray-200 hover:bg-gray-300" data-value="3">3+</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Features checkboxes -->
+          <div class="mt-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Características</label>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="pool">
+                <span class="checkmark"></span>
+                <span>Piscina</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="garden">
+                <span class="checkmark"></span>
+                <span>Jardín</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="garage">
+                <span class="checkmark"></span>
+                <span>Garaje</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="elevator">
+                <span class="checkmark"></span>
+                <span>Ascensor</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="terrace">
+                <span class="checkmark"></span>
+                <span>Terraza</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="furnished">
+                <span class="checkmark"></span>
+                <span>Amueblado</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="aircon">
+                <span class="checkmark"></span>
+                <span>Aire acondicionado</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="feature" value="heating">
+                <span class="checkmark"></span>
+                <span>Calefacción</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-6 flex flex-wrap gap-4 justify-between">
+          <button id="reset-filters" class="px-4 py-2 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-100 transition-colors">
+            Restablecer filtros
+          </button>
+          <button id="search-button" class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center">
+            <i class="fas fa-search mr-2"></i>
+            Buscar propiedades
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main content -->
+  <div class="container mx-auto px-4 py-8">
+    <div class="w-full">
+      <!-- Properties column -->
+      <div class="w-full">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold" id="results-count">Cargando propiedades...</h2>
+          <div class="flex items-center">
+            <label class="mr-2 text-sm font-medium text-gray-700">Ver como:</label>
+            <div class="flex border border-gray-300 rounded-md overflow-hidden">
+              <button id="grid-view" class="px-3 py-1 bg-blue-600 text-white" aria-label="Vista de cuadrícula">
+                <i class="fas fa-th"></i>
+              </button>
+              <button id="list-view" class="px-3 py-1 bg-white text-gray-600 hover:bg-gray-100" aria-label="Vista de lista">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Results counter -->
+        <div class="flex justify-between items-center mb-6">
+          <div class="text-gray-600">
+            <span id="results-count">0</span> propiedades encontradas
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-sm text-gray-600">Ordenar por:</span>
+            <select id="sort-select" class="text-sm border border-gray-300 rounded px-2 py-1">
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="newest">Más Recientes</option>
+              <option value="oldest">Más Antiguas</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Properties grid -->
+        <div id="properties-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+          <!-- Properties will be loaded here -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="flex justify-center">
+          <nav class="inline-flex rounded-md shadow-sm">
+            <a href="javascript:void(0)" class="py-2 px-3 rounded-l-md border border-gray-300 bg-white text-gray-500 hover:bg-gray-100">
+              <i class="fas fa-chevron-left"></i>
+            </a>
+            <a href="javascript:void(0)" class="py-2 px-4 border-t border-b border-gray-300 bg-white text-blue-600 font-medium">1</a>
+            <a href="javascript:void(0)" class="py-2 px-4 border-t border-b border-gray-300 bg-white text-gray-500 hover:bg-gray-100">2</a>
+            <a href="javascript:void(0)" class="py-2 px-4 border-t border-b border-gray-300 bg-white text-gray-500 hover:bg-gray-100">3</a>
+            <a href="javascript:void(0)" class="py-2 px-4 border-t border-b border-gray-300 bg-white text-gray-500 hover:bg-gray-100">...</a>
+            <a href="javascript:void(0)" class="py-2 px-4 border-t border-b border-gray-300 bg-white text-gray-500 hover:bg-gray-100">8</a>
+            <a href="javascript:void(0)" class="py-2 px-3 rounded-r-md border border-gray-300 bg-white text-gray-500 hover:bg-gray-100">
+              <i class="fas fa-chevron-right"></i>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Property detail modal (hidden by default) -->
+  <div id="property-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
+    <div style="position: relative; background: white; margin: 1rem auto; max-width: 800px; max-height: 90vh; border-radius: 8px; padding: 2rem; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+      <!-- Close button -->
+      <button id="close-modal" style="position: absolute; top: 10px; right: 10px; background: red; color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer;">
+        X
+      </button>
+      
+      <!-- Property content -->
+      <h2 id="modal-title">Título de la Propiedad</h2>
+      <p id="modal-location">Ubicación</p>
+      <p id="modal-price">Precio</p>
+      
+      <!-- Property images -->
+      <div id="modal-images" style="margin: 20px 0;">
+        <div id="main-image-container" style="width: 100%; height: 300px; background: #f3f4f6; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; overflow: hidden; border: 2px solid #e5e7eb;">
+          <i class="fas fa-image text-gray-400 text-4xl" id="main-image-placeholder"></i>
+        </div>
+        
+        <!-- Additional images thumbnails -->
+        <div id="additional-images-container" style="display: flex; gap: 10px; flex-wrap: wrap; max-height: 100px; overflow-y: auto;">
+          <!-- Thumbnails will be added here -->
+        </div>
+      </div>
+      
+      <!-- Property features -->
+      <div style="display: flex; gap: 20px; margin: 15px 0; padding: 15px; background: #f5f5f5; border-radius: 8px;">
+        <div style="text-align: center;">
+          <div style="font-size: 24px; font-weight: bold; color: #3b82f6;" id="modal-bedrooms">0</div>
+          <div style="font-size: 12px; color: #666;">Dormitorios</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 24px; font-weight: bold; color: #3b82f6;" id="modal-bathrooms">0</div>
+          <div style="font-size: 12px; color: #666;">Baños</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-size: 24px; font-weight: bold; color: #3b82f6;" id="modal-size">0</div>
+          <div style="font-size: 12px; color: #666;">m²</div>
+        </div>
+      </div>
+      
+      <p id="modal-description">Descripción</p>
+      
+      <!-- Agent info -->
+      <div style="margin: 20px 0; padding: 15px; background: #e8f4fd; border-radius: 8px; border-left: 4px solid #3b82f6;">
+        <h4 style="margin: 0 0 15px 0; color: #1e40af;">Información del Vendedor</h4>
+        
+        <!-- Agent photo and info -->
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+          <div id="modal-agent-photo" style="width: 60px; height: 60px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; overflow: hidden;">
+            <i class="fas fa-user"></i>
+          </div>
+          <div>
+            <p style="margin: 0; font-weight: bold; font-size: 16px;"><span id="modal-agent-name">Agente</span></p>
+            <p style="margin: 0; color: #666; font-size: 14px;"><span id="modal-agent-role">Agente Inmobiliario</span></p>
+          </div>
+        </div>
+        
+        <p style="margin: 5px 0;"><strong>Teléfono:</strong> <span id="modal-agent-phone">No disponible</span></p>
+        <p style="margin: 5px 0;"><strong>Email:</strong> <span id="modal-agent-email">No disponible</span></p>
+        
+        <!-- Contact buttons -->
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+          <button onclick="contactWhatsApp()" style="background: #25d366; color: white; padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">
+            📱 WhatsApp
+          </button>
+          <button onclick="contactEmail()" style="background: #3b82f6; color: white; padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">
+            📧 Email
+          </button>
+        </div>
+      </div>
+      
+      <button onclick="closePropertyModal()" style="background: blue; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px;">
+        Cerrar
+      </button>
+      
+      <!-- Debug buttons -->
+      <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+        <button onclick="debugProperties()" style="background: orange; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+          🔍 Debug Propiedades
+        </button>
+        <button onclick="debugAgent()" style="background: purple; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+          👤 Debug Agente
+        </button>
+        <button onclick="createTestAgent()" style="background: green; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+          ➕ Crear Agente Prueba
+        </button>
+      </div>
+      
+      <!-- Scroll to top button -->
+      <button id="scroll-to-top" onclick="scrollToTop()" style="position: fixed; bottom: 20px; right: 20px; background: #3b82f6; color: white; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); display: none; z-index: 10000;">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white pt-12 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <i class="fas fa-home text-blue-400 text-2xl"></i>
+            <span class="text-xl font-bold text-white">Inmobiliaria Merctel</span>
+          </div>
+          <p class="text-gray-400 mb-4">Somos expertos en bienes raíces con más de 15 años de experiencia en el mercado dominicano.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Contacto</h3>
+          <ul class="space-y-3 text-gray-400">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+              <span>Av. Winston Churchill 95, Santo Domingo, República Dominicana</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt mr-3"></i>
+              <span>+1 809 123 4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3"></i>
+              <span>info@inmobiliariaelite.es</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-clock mr-3"></i>
+              <span>Lun - Vie: 9:00 - 18:00</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Enlaces rápidos</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="index.html" class="hover:text-white transition-colors">Inicio</a></li>
+            <li><a href="propiedades.html" class="hover:text-white transition-colors">Propiedades en venta</a></li>
+            <li><a href="propiedades.html?type=rent" class="hover:text-white transition-colors">Propiedades en alquiler</a></li>
+            <li><a href="nosotros.html" class="hover:text-white transition-colors">Sobre nosotros</a></li>
+            <li><a href="servicios.html" class="hover:text-white transition-colors">Servicios</a></li>
+            <li><a href="contacto.html" class="hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Boletín informativo</h3>
+          <p class="text-gray-400 mb-4">Suscríbete para recibir las últimas novedades y ofertas exclusivas.</p>
+          <form id="newsletter-form">
+            <div class="flex">
+              <input type="email" id="newsletter-email" placeholder="Tu correo electrónico" class="px-4 py-2 w-full rounded-l-md focus:outline-none text-gray-900" required>
+              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-md transition-colors">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400">© 2025 Inmobiliaria Merctel. Todos los derechos reservados.</p>
+        <div class="mt-4 md:mt-0 flex space-x-4 text-sm text-gray-400">
+          <a href="#" class="hover:text-white transition-colors">Política de privacidad</a>
+          <a href="#" class="hover:text-white transition-colors">Términos y condiciones</a>
+          <a href="#" class="hover:text-white transition-colors">Aviso legal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- WhatsApp button -->
+  <div id="whatsapp-button" class="fixed bottom-6 right-6 z-40 bg-green-500 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg cursor-pointer hover:bg-green-600 transition-colors group">
+    <i class="fab fa-whatsapp text-3xl"></i>
+    <span class="absolute bottom-full mb-2 right-0 bg-gray-800 text-white text-sm px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chatea por WhatsApp</span>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="assets/js/properties.js"></script>
+</body>
+</html>
+

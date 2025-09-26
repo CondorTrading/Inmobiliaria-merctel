@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inmobiliaria Merctel | Encuentra tu hogar ideal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-md w-full">
+    <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-home text-blue-600 text-3xl"></i>
+        <span class="text-2xl font-bold text-blue-600">Inmobiliaria Merctel</span>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <!-- Login Button -->
+        <a href="admin-panel.html" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors inline-block">
+          <i class="fas fa-sign-in-alt mr-2"></i>Login
+        </a>
+        <!-- Language selector -->
+        <div class="relative">
+          <select id="language-selector" class="py-1 px-2 rounded border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+        <!-- Currency selector -->
+        <div class="relative">
+          <select id="currency-selector" class="py-1 px-2 rounded border border-gray-300 text-sm focus:outline-none focus:ring focus:ring-blue-200">
+            <option value="dop">DOP</option>
+            <option value="usd">USD</option>
+          </select>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Inicio</a>
+        <a href="propiedades.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Propiedades</a>
+        <a href="servicios.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Servicios</a>
+        <a href="nosotros.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Quiénes Somos</a>
+        <a href="contacto.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contacto</a>
+      </nav>
+      
+      <button id="mobile-menu-button" class="md:hidden text-gray-700">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white w-full py-4 px-6 border-t">
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Inicio</a>
+        <a href="propiedades.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Propiedades</a>
+        <a href="servicios.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Servicios</a>
+        <a href="nosotros.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Quiénes Somos</a>
+        <a href="contacto.html" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contacto</a>
+        <a href="javascript:void(0)" id="mobile-vendor-menu-link" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Vendedor</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">Encuentra tu Hogar Ideal</h1>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+        Descubre las mejores propiedades en República Dominicana con Inmobiliaria Merctel
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="propiedades.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          <i class="fas fa-search mr-2"></i>Buscar Propiedades
+        </a>
+        <a href="contacto.html" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+          <i class="fas fa-phone mr-2"></i>Contactar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="bg-white rounded-lg shadow-lg p-8 -mt-16 relative z-10">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Buscar Propiedades</h2>
+        
+        <!-- Search Form -->
+        <form id="search-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Provincia</label>
+            <select id="location-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">Todas las provincias</option>
+              <option value="Distrito Nacional">Distrito Nacional</option>
+              <option value="Santo Domingo">Santo Domingo</option>
+              <option value="Santiago">Santiago</option>
+              <option value="La Vega">La Vega</option>
+              <option value="San Cristóbal">San Cristóbal</option>
+              <option value="Puerto Plata">Puerto Plata</option>
+              <option value="La Romana">La Romana</option>
+              <option value="San Pedro de Macorís">San Pedro de Macorís</option>
+              <option value="Duarte">Duarte</option>
+              <option value="Espaillat">Espaillat</option>
+              <option value="Valverde">Valverde</option>
+              <option value="María Trinidad Sánchez">María Trinidad Sánchez</option>
+              <option value="Hermanas Mirabal">Hermanas Mirabal</option>
+              <option value="Samaná">Samaná</option>
+              <option value="Hato Mayor">Hato Mayor</option>
+              <option value="El Seibo">El Seibo</option>
+              <option value="La Altagracia">La Altagracia</option>
+              <option value="San José de Ocoa">San José de Ocoa</option>
+              <option value="Peravia">Peravia</option>
+              <option value="Azua">Azua</option>
+              <option value="San Juan">San Juan</option>
+              <option value="Elías Piña">Elías Piña</option>
+              <option value="Dajabón">Dajabón</option>
+              <option value="Monte Cristi">Monte Cristi</option>
+              <option value="Santiago Rodríguez">Santiago Rodríguez</option>
+              <option value="Monseñor Nouel">Monseñor Nouel</option>
+              <option value="Monte Plata">Monte Plata</option>
+              <option value="Barahona">Barahona</option>
+              <option value="Bahoruco">Bahoruco</option>
+              <option value="Independencia">Independencia</option>
+              <option value="Pedernales">Pedernales</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Tipo</label>
+            <select id="type-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">Todos los tipos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="locales">Locales</option>
+              <option value="villas">Villas</option>
+              <option value="fincas">Fincas</option>
+              <option value="terreno">Terreno</option>
+              <option value="nave">Nave</option>
+              <option value="oficinas">Oficinas</option>
+              <option value="penthouses">Penthouses</option>
+              <option value="negocios">Negocios</option>
+              <option value="modulos">Módulos</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="loft">Loft</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Operación</label>
+            <select id="operation-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">Todas las operaciones</option>
+              <option value="venta">Venta</option>
+              <option value="alquiler">Alquiler</option>
+              <option value="airbnb">Airbnb</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Precio Máximo</label>
+            <select id="price-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">Sin límite</option>
+              <option value="50000">RD$ 50,000 / $855 USD</option>
+              <option value="100000">RD$ 100,000 / $1,710 USD</option>
+              <option value="200000">RD$ 200,000 / $3,420 USD</option>
+              <option value="500000">RD$ 500,000 / $8,550 USD</option>
+              <option value="1000000">RD$ 1,000,000 / $17,100 USD</option>
+              <option value="2000000">RD$ 2,000,000 / $34,200 USD</option>
+              <option value="5000000">RD$ 5,000,000 / $85,500 USD</option>
+            </select>
+          </div>
+          
+          <div class="flex items-end">
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors">
+              <i class="fas fa-search mr-2"></i>Buscar
+            </button>
+          </div>
+        </form>
+        
+        <!-- Advanced Filters -->
+        <div id="advanced-filters" class="hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Dormitorios</label>
+              <select id="bedrooms-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Cualquiera</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Baños</label>
+              <select id="bathrooms-filter" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Cualquiera</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Características</label>
+              <div class="flex flex-wrap gap-2">
+                <label class="flex items-center">
+                  <input type="checkbox" value="pool" class="mr-2">
+                  <span class="text-sm">Piscina</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" value="garage" class="mr-2">
+                  <span class="text-sm">Garaje</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" value="garden" class="mr-2">
+                  <span class="text-sm">Jardín</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center">
+          <button id="toggle-filters" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+            <i class="fas fa-filter mr-1"></i>Filtros Avanzados
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Properties -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Propiedades Destacadas</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Descubre nuestras mejores propiedades seleccionadas especialmente para ti
+        </p>
+      </div>
+
+      <div id="featured-properties" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Las propiedades se cargarán dinámicamente aquí -->
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="propiedades.html" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors">
+          Ver Todas las Propiedades
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA Section -->
+  <section class="py-16 bg-blue-600 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">¿Listo para Encontrar tu Hogar Ideal?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">
+        Contáctanos hoy mismo y nuestro equipo de expertos te ayudará a encontrar la propiedad perfecta
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="contacto.html" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+          <i class="fas fa-phone mr-2"></i>Contactar Ahora
+        </a>
+        <a href="propiedades.html" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+          <i class="fas fa-search mr-2"></i>Ver Propiedades
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <i class="fas fa-home text-blue-400 text-2xl"></i>
+            <span class="text-xl font-bold">Inmobiliaria Merctel</span>
+          </div>
+          <p class="text-gray-400 mb-4">
+            Tu socio de confianza en el mercado inmobiliario dominicano. Encontramos el hogar perfecto para ti.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-facebook text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+              <i class="fab fa-linkedin text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Enlaces Rápidos</h3>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Inicio</a></li>
+            <li><a href="propiedades.html" class="text-gray-400 hover:text-white transition-colors">Propiedades</a></li>
+            <li><a href="servicios.html" class="text-gray-400 hover:text-white transition-colors">Servicios</a></li>
+            <li><a href="nosotros.html" class="text-gray-400 hover:text-white transition-colors">Quiénes Somos</a></li>
+            <li><a href="contacto.html" class="text-gray-400 hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Servicios</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Venta de Propiedades</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Alquiler de Propiedades</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Asesoría Inmobiliaria</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Gestión de Propiedades</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Desarrollo Inmobiliario</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Contacto</h3>
+          <div class="space-y-2 text-gray-400">
+            <p><i class="fas fa-phone mr-2"></i>+1 (809) 555-0123</p>
+            <p><i class="fas fa-envelope mr-2"></i>info@inmobiliariaelite.es</p>
+            <p><i class="fas fa-map-marker-alt mr-2"></i>Av. Winston Churchill 95, Santo Domingo</p>
+            <p><i class="fas fa-clock mr-2"></i>Lun - Vie: 9:00 - 18:00</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2024 Inmobiliaria Merctel. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

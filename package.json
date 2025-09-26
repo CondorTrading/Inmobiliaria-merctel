@@ -1,0 +1,39 @@
+{
+  "name": "inmobiliaria-merctel",
+  "version": "1.0.0",
+  "description": "Sistema inmobiliario completo con panel administrativo y sistema de agentes vendedores",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server .",
+    "build": "echo 'Build completed'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "inmobiliaria",
+    "real-estate",
+    "property-management",
+    "admin-panel",
+    "agent-system",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "Inmobiliaria Merctel",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inmobiliaria-merctel/inmobiliaria-merctel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/inmobiliaria-merctel/inmobiliaria-merctel/issues"
+  },
+  "homepage": "https://github.com/inmobiliaria-merctel/inmobiliaria-merctel#readme"
+}
+
+

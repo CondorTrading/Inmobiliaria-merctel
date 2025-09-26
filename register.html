@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de Agente - Inmobiliaria Merctel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-blue-800 min-h-screen flex items-center justify-center py-8">
+  <div class="max-w-2xl w-full mx-4">
+    <!-- Logo and Title -->
+    <div class="text-center mb-8">
+      <div class="flex items-center justify-center space-x-2 mb-4">
+        <i class="fas fa-home text-white text-4xl"></i>
+        <span class="text-3xl font-bold text-white">Inmobiliaria Merctel</span>
+      </div>
+      <h1 class="text-2xl font-bold text-white mb-2">Registro de Agente</h1>
+      <p class="text-blue-100">Únete a nuestro equipo de agentes inmobiliarios</p>
+    </div>
+
+    <!-- Registration Form -->
+    <div class="bg-white rounded-lg shadow-xl p-8">
+      <form id="register-form">
+        <!-- Personal Information -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-user mr-2"></i>Información Personal
+          </h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="first-name" class="block text-sm font-medium text-gray-700 mb-2">Nombre</label>
+              <input 
+                type="text" 
+                id="first-name" 
+                name="firstName" 
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+                placeholder="Tu nombre"
+                required
+              >
+            </div>
+            <div>
+              <label for="last-name" class="block text-sm font-medium text-gray-700 mb-2">Apellidos</label>
+              <input 
+                type="text" 
+                id="last-name" 
+                name="lastName" 
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+                placeholder="Tus apellidos"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+                placeholder="tu@email.com"
+                required
+              >
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Teléfono</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+                placeholder="+1 809 123 4567"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="birthdate" class="block text-sm font-medium text-gray-700 mb-2">Fecha de Nacimiento</label>
+            <input 
+              type="date" 
+              id="birthdate" 
+              name="birthdate" 
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+              required
+            >
+          </div>
+
+          <div class="mb-4">
+            <label for="address" class="block text-sm font-medium text-gray-700 mb-2">Dirección</label>
+            <textarea 
+              id="address" 
+              name="address" 
+              rows="3" 
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+              placeholder="Tu dirección completa"
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Professional Information -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-briefcase mr-2"></i>Información Profesional
+          </h3>
+          
+          <div class="mb-4">
+            <label for="experience" class="block text-sm font-medium text-gray-700 mb-2">Años de Experiencia</label>
+            <select 
+              id="experience" 
+              name="experience" 
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+              required
+            >
+              <option value="">Selecciona tu experiencia</option>
+              <option value="0-1">0-1 años</option>
+              <option value="2-3">2-3 años</option>
+              <option value="4-5">4-5 años</option>
+              <option value="6-10">6-10 años</option>
+              <option value="10+">Más de 10 años</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label for="specialization" class="block text-sm font-medium text-gray-700 mb-2">Especialización</label>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+              <label class="flex items-center">
+                <input type="checkbox" name="specialization" value="residential" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="ml-2 text-sm text-gray-700">Residencial</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="specialization" value="commercial" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="ml-2 text-sm text-gray-700">Comercial</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="specialization" value="luxury" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="ml-2 text-sm text-gray-700">Lujo</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="specialization" value="investment" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="ml-2 text-sm text-gray-700">Inversión</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="specialization" value="rental" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="ml-2 text-sm text-gray-700">Alquiler</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="specialization" value="land" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                <span class="ml-2 text-sm text-gray-700">Terrenos</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="bio" class="block text-sm font-medium text-gray-700 mb-2">Biografía Profesional</label>
+            <textarea 
+              id="bio" 
+              name="bio" 
+              rows="4" 
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+              placeholder="Cuéntanos sobre tu experiencia y especialización..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Account Security -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-shield-alt mr-2"></i>Seguridad de la Cuenta
+          </h3>
+          
+          <div class="mb-4">
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+            <div class="relative">
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors pr-12" 
+                placeholder="Mínimo 8 caracteres"
+                required
+                minlength="8"
+              >
+              <button 
+                type="button" 
+                id="toggle-password" 
+                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
+              >
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div id="password-strength" class="mt-2">
+              <div class="flex space-x-1">
+                <div class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                <div class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                <div class="h-1 w-1/4 bg-gray-200 rounded"></div>
+                <div class="h-1 w-1/4 bg-gray-200 rounded"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-1">La contraseña debe tener al menos 8 caracteres</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-2">Confirmar Contraseña</label>
+            <input 
+              type="password" 
+              id="confirm-password" 
+              name="confirmPassword" 
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors" 
+              placeholder="Repite tu contraseña"
+              required
+            >
+            <div id="password-match" class="mt-1 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Terms and Conditions -->
+        <div class="mb-6">
+          <label class="flex items-start">
+            <input type="checkbox" id="terms" name="terms" class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500" required>
+            <span class="ml-2 text-sm text-gray-700">
+              Acepto los <a href="#" class="text-blue-600 hover:text-blue-800">términos y condiciones</a> y la 
+              <a href="#" class="text-blue-600 hover:text-blue-800">política de privacidad</a> de Inmobiliaria Merctel.
+            </span>
+          </label>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors flex items-center justify-center"
+        >
+          <i class="fas fa-user-plus mr-2"></i>
+          Crear Cuenta de Agente
+        </button>
+      </form>
+
+      <!-- Login Link -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600">
+          ¿Ya tienes una cuenta? 
+          <a href="login.html" class="text-blue-600 hover:text-blue-800 font-medium">Inicia sesión aquí</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="text-center mt-6">
+      <a href="index.html" class="text-white hover:text-blue-200 transition-colors">
+        <i class="fas fa-arrow-left mr-2"></i>Volver al sitio principal
+      </a>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+      <div class="loader w-6 h-6 border-2 border-gray-300 border-t-blue-600 rounded-full"></div>
+      <span class="text-gray-700">Creando cuenta...</span>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+      <div class="flex items-center mb-4">
+        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+          <i class="fas fa-check text-green-600"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900">¡Cuenta Creada!</h3>
+      </div>
+      <p class="text-gray-600 mb-6">Tu cuenta de agente ha sido creada exitosamente. Ahora puedes iniciar sesión.</p>
+      <button id="go-to-login" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors">
+        Ir a Iniciar Sesión
+      </button>
+    </div>
+  </div>
+
+  <!-- Error Modal -->
+  <div id="error-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+      <div class="flex items-center mb-4">
+        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
+          <i class="fas fa-exclamation-triangle text-red-600"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900">Error en el Registro</h3>
+      </div>
+      <p id="error-message" class="text-gray-600 mb-6">Ha ocurrido un error al crear tu cuenta.</p>
+      <button id="close-error-modal" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition-colors">
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajes - Inmobiliaria Merctel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <!-- Header -->
+  <header class="bg-white shadow-md">
+    <div class="flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-4">
+        <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+        <h1 class="text-xl font-bold text-gray-800">Centro de Mensajes</h1>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <a href="admin-panel.html" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+          <i class="fas fa-arrow-left mr-2"></i>Volver al Panel
+        </a>
+        <a href="index.html" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+          <i class="fas fa-home mr-2"></i>Sitio Principal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container mx-auto px-4 py-8">
+    <!-- Page Title -->
+    <div class="mb-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-2">Mensajes de Clientes</h2>
+      <p class="text-gray-600">Gestiona todos los mensajes recibidos a través del formulario de contacto</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600">Total Mensajes</p>
+            <p class="text-2xl font-bold text-gray-900" id="total-messages">0</p>
+          </div>
+          <div class="bg-blue-100 p-3 rounded-full">
+            <i class="fas fa-envelope text-blue-600 text-xl"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600">No Leídos</p>
+            <p class="text-2xl font-bold text-red-600" id="unread-messages">0</p>
+          </div>
+          <div class="bg-red-100 p-3 rounded-full">
+            <i class="fas fa-envelope-open text-red-600 text-xl"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600">Leídos</p>
+            <p class="text-2xl font-bold text-green-600" id="read-messages">0</p>
+          </div>
+          <div class="bg-green-100 p-3 rounded-full">
+            <i class="fas fa-check-circle text-green-600 text-xl"></i>
+          </div>
+        </div>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-600">Respondidos</p>
+            <p class="text-2xl font-bold text-purple-600" id="replied-messages">0</p>
+          </div>
+          <div class="bg-purple-100 p-3 rounded-full">
+            <i class="fas fa-reply text-purple-600 text-xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="flex items-center space-x-2">
+          <label class="text-sm font-medium text-gray-700">Filtrar por:</label>
+          <select id="status-filter" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="all">Todos</option>
+            <option value="unread">No Leídos</option>
+            <option value="read">Leídos</option>
+            <option value="replied">Respondidos</option>
+          </select>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <label class="text-sm font-medium text-gray-700">Asunto:</label>
+          <select id="subject-filter" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <option value="all">Todos</option>
+            <option value="venta">Venta de Propiedad</option>
+            <option value="alquiler">Alquiler de Propiedad</option>
+            <option value="asesoria">Asesoría Inmobiliaria</option>
+            <option value="gestion">Gestión de Propiedades</option>
+            <option value="desarrollo">Desarrollo Inmobiliario</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        
+        <button id="refresh-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+          <i class="fas fa-sync-alt mr-2"></i>Actualizar
+        </button>
+        
+        <button id="mark-all-read-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+          <i class="fas fa-check-double mr-2"></i>Marcar Todos como Leídos
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages List -->
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Lista de Mensajes</h3>
+      </div>
+      
+      <div id="messages-container" class="divide-y divide-gray-200">
+        <!-- Messages will be loaded here -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="empty-state" class="text-center py-12 hidden">
+        <i class="fas fa-inbox text-gray-400 text-6xl mb-4"></i>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">No hay mensajes</h3>
+        <p class="text-gray-500">Los mensajes del formulario de contacto aparecerán aquí.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Detail Modal -->
+  <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-gray-800">Detalle del Mensaje</h3>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-600">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        
+        <div class="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">
+          <div id="message-detail-content">
+            <!-- Message content will be loaded here -->
+          </div>
+        </div>
+        
+        <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+          <div class="flex space-x-2">
+            <button id="mark-read-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+              <i class="fas fa-eye mr-2"></i>Marcar como Leído
+            </button>
+            <button id="reply-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+              <i class="fas fa-reply mr-2"></i>Responder
+            </button>
+          </div>
+          <button id="delete-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+            <i class="fas fa-trash mr-2"></i>Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reply Modal -->
+  <div id="reply-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+    <div class="flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full">
+        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-gray-800">Responder Mensaje</h3>
+          <button id="close-reply-modal" class="text-gray-400 hover:text-gray-600">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        
+        <form id="reply-form" class="p-6">
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Para:</label>
+            <input type="email" id="reply-to" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" readonly>
+          </div>
+          
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Asunto:</label>
+            <input type="text" id="reply-subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Re: [Asunto original]">
+          </div>
+          
+          <div class="mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje:</label>
+            <textarea id="reply-message" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Escribe tu respuesta aquí..."></textarea>
+          </div>
+          
+          <div class="flex justify-end space-x-4">
+            <button type="button" id="cancel-reply" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+              Cancelar
+            </button>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+              <i class="fas fa-paper-plane mr-2"></i>Enviar Respuesta
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/mensajes.js"></script>
+</body>
+</html>
+
+
